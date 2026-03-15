@@ -1,0 +1,337 @@
+   .cv-document, .cv-document * {
+    box-sizing: border-box;
+}
+.cv-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 297mm;
+    color: #333;
+    line-height: 1.6;
+    font-size: 14px;
+}
+.cv-sidebar {
+    padding: 35px 30px;
+}
+.cv-main {
+    padding: 35px 40px;
+    flex-grow: 1;
+}
+.cv-photo-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 25px auto;
+    border: 4px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.cv-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cv-photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px auto;
+    font-size: 50px;
+    color: #94a3b8;
+}
+.contact-item {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    word-break: break-all;
+    font-size: 13px;
+}
+.section-title {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15px;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding-bottom: 6px;
+    letter-spacing: 1px;
+}
+.main-title {
+    color: inherit;
+    border-bottom: 2px solid currentcolor;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 0.5px;
+}
+.cv-name {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+.cv-item {
+    margin-bottom: 20px;
+}
+.item-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+.item-subtitle {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+.item-date {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.item-desc {
+    margin: 0;
+    text-align: justify;
+    font-size: 13px;
+    color: #444;
+}
+.cv-list {
+    padding-left: 20px;
+    margin: 0;
+    font-size: 13px;
+}
+.cv-list li {
+    margin-bottom: 6px;
+}
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.template-1 .cv-layout {
+    flex-direction: row;
+    font-family: 'Inter', sans-serif;
+}
+.template-1 .cv-sidebar {
+    width: 32%;
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+.template-1 .section-title {
+    border-color: rgba(255,255,255,0.15);
+    color: #cbd5e1;
+}
+.template-1 .skill-badge {
+    background-color: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.template-1 .cv-main {
+    width: 68%;
+    background-color: #ffffff;
+}
+.template-1 .cv-name {
+    color: #0f172a;
+}
+.template-1 .main-title {
+    color: #2563eb;
+    border-bottom-color: #e2e8f0;
+}
+.template-1 .header-divider {
+    border-top: 2px solid #e2e8f0;
+}
+.template-1 .contact-item i {
+    color: #60a5fa;
+}
+
+.template-2 .cv-layout {
+    flex-direction: column;
+    font-family: 'Times New Roman', Times, serif;
+}
+.template-2 .cv-sidebar {
+    width: 100%;
+    background-color: #f8fafc;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 50px 25px 50px;
+    border-bottom: 2px solid #333;
+}
+.template-2 .cv-photo-container {
+    width: 100px;
+    height: 100px;
+    margin: 0 0 15px 0;
+}
+.template-2 .contact-info {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.template-2 .contact-item {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+.template-2 .section-title {
+    display: none; 
+}
+.template-2 .cv-main {
+    width: 100%;
+    padding: 35px 50px;
+}
+.template-2 .cv-name {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #111;
+    font-size: 32px;
+    letter-spacing: 0;
+}
+.template-2 .header-divider {
+    display: none;
+}
+.template-2 .main-title {
+    color: #222;
+    border-bottom: 1.5px solid #222;
+    text-align: left;
+}
+.template-2 .skill-badge {
+    background-color: #e2e8f0;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+.template-2 .sidebar-section:not(.contact-info) {
+    width: 100%;
+    margin-top: 20px;
+}
+.template-2 .sidebar-section:not(.contact-info) .section-title {
+    display: block;
+    font-size: 16px;
+    border: none;
+    margin: 15px 0 10px 0;
+    font-weight: bold;
+}
+
+.template-3 .cv-layout {
+    flex-direction: row-reverse;
+    font-family: 'Inter', sans-serif;
+}
+.template-3 .cv-sidebar {
+    width: 30%;
+    background-color: #f9fafb;
+    border-left: 1px solid #e5e7eb;
+    color: #4b5563;
+}
+.template-3 .cv-main {
+    width: 70%;
+    background-color: #ffffff;
+}
+.template-3 .cv-name {
+    font-weight: 300;
+    color: #111827;
+    letter-spacing: 4px;
+}
+.template-3 .main-title {
+    color: #4b5563;
+    font-weight: 500;
+    text-transform: capitalize;
+    border-bottom: 1px solid #e5e7eb;
+}
+.template-3 .cv-photo-container {
+    border-radius: 8px;
+    border: none;
+    box-shadow: none;
+}
+.template-3 .skill-badge {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+.template-3 .item-title {
+    font-weight: 600;
+    color: #111827;
+}
+.template-3 .section-title {
+    color: #111827;
+    font-weight: 600;
+}
+.template-4 .cv-layout {
+    flex-direction: row;
+    font-family: 'Poppins', sans-serif;
+}
+.template-4 .cv-sidebar {
+    width: 35%;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+}
+.template-4 .cv-sidebar .section-title {
+    color: #fca5a5;
+    border-bottom-color: rgba(252, 165, 165, 0.3);
+}
+.template-4 .contact-item i {
+    color: #fca5a5;
+}
+.template-4 .cv-main {
+    width: 65%;
+    background-color: #fdfdfd;
+}
+.template-4 .cv-name {
+    color: #4f46e5;
+    font-weight: 800;
+}
+.template-4 .header-divider {
+    border-top: 4px solid #4f46e5;
+    opacity: 1;
+    width: 60px;
+    margin-left: 0;
+    border-radius: 2px;
+}
+.template-4 .main-title {
+    color: #4f46e5;
+    border-bottom: none;
+    background: rgba(79, 70, 229, 0.08);
+    padding: 10px 15px;
+    border-left: 5px solid #7c3aed;
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+}
+.template-4 .skill-badge {
+    background-color: rgba(255,255,255,0.15);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.template-4 .item-title {
+    color: #7c3aed;
+}
+.template-4 .cv-photo-container {
+    border: 4px solid #fca5a5;
+}

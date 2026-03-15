@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Generator Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="templates.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm custom-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-file-signature me-2"></i> CV Generator</a>
+        </div>
+    </nav>
+    <div class="container-fluid wrapper">
+        <div class="row h-100">
+            <!-- Left Side: Form -->
+            <div class="col-lg-5 col-md-6 form-container py-4 px-4 overflow-auto custom-scrollbar">
+                <div class="mb-4">
+                    <h3 class="fw-bold mb-1">Enter Your Details</h3>
+                    <p class="text-muted">Fill out the form below to generate your professional CV.</p>
+                </div>
+                
+                <form id="cv-form">
+                    <!-- Personal Info -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-user-circle text-primary me-2"></i> Personal Information</div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">FULL NAME</label>
+                                <input type="text" class="form-control" id="nameF" placeholder="e.g. Ali Saeed">
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-semibold">EMAIL</label>
+                                    <input type="email" class="form-control" id="emailF" placeholder="web@example.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-semibold">PHONE NUMBER</label>
+                                    <input type="tel" class="form-control" id="phoneF" placeholder="+92 321 1557831">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">ADDRESS</label>
+                                <input type="text" class="form-control" id="addressF" placeholder="123 Street, City, Country">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">PROFILE PHOTO</label>
+                                <input type="file" class="form-control" id="photoF" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-bullseye text-primary me-2"></i> Career Objective</div>
+                        <div class="card-body">
+                            <textarea class="form-control" id="objectiveF" rows="3" placeholder="Write a professional summary..."></textarea>
+                        </div>
+                    </div>
+                    <!-- Education -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-graduation-cap text-primary me-2"></i> Education</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" id="addEducationBtn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="card-body" id="education-section">
+                            <div class="education-entry item-entry mb-3 border p-3 rounded position-relative">
+                                <button type="button" class="btn-close position-absolute top-0 end-0 m-2 remove-btn" aria-label="Close"></button>
+                                <input type="text" class="form-control mb-2 edu-degree" placeholder="Degree / Course">
+                                <input type="text" class="form-control mb-2 edu-school" placeholder="School / University">
+                                <div class="row">
+                                    <div class="col-6"><input type="text" class="form-control edu-start" placeholder="Start Year"></div>
+                                    <div class="col-6"><input type="text" class="form-control edu-end" placeholder="End Year"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Experience -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-briefcase text-primary me-2"></i> Work Experience</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" id="addExperienceBtn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="card-body" id="experience-section">
+                            <div class="experience-entry item-entry mb-3 border p-3 rounded position-relative">
+                                <button type="button" class="btn-close position-absolute top-0 end-0 m-2 remove-btn" aria-label="Close"></button>
+                                <input type="text" class="form-control mb-2 exp-title" placeholder="Job Title">
+                                <input type="text" class="form-control mb-2 exp-company" placeholder="Company Name">
+                                <div class="row mb-2">
+                                    <div class="col-6"><input type="text" class="form-control exp-start" placeholder="Start Date"></div>
+                                    <div class="col-6"><input type="text" class="form-control exp-end" placeholder="End Date"></div>
+                                </div>
+                                <textarea class="form-control exp-desc" rows="2" placeholder="Job description / responsibilities"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Projects -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-project-diagram text-primary me-2"></i> Projects</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" id="addProjectBtn"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="card-body" id="project-section">
+                            <div class="project-entry item-entry mb-3 border p-3 rounded position-relative">
+                                <button type="button" class="btn-close position-absolute top-0 end-0 m-2 remove-btn" aria-label="Close"></button>
+                                <input type="text" class="form-control mb-2 proj-title" placeholder="Project Title">
+                                <textarea class="form-control proj-desc" rows="2" placeholder="Project Description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Additional Info -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-tags text-primary me-2"></i> Additional Info</div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">SKILLS (Comma separated)</label>
+                                <input type="text" class="form-control" id="skillsF" placeholder="HTML, CSS, JavaScript, React">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">LANGUAGES (Comma separated)</label>
+                                <input type="text" class="form-control" id="languagesF" placeholder="English, Spanish, French">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">CERTIFICATIONS (Comma separated)</label>
+                                <input type="text" class="form-control" id="certsF" placeholder="AWS Certified, PMP">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-semibold">HOBBIES (Comma separated)</label>
+                                <input type="text" class="form-control" id="hobbiesF" placeholder="Reading, Coding, Traveling">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Controls -->
+                    <div class="d-grid gap-3 mb-5 mt-4">
+                        <button type="button" class="btn btn-primary btn-lg shadow" id="generateBtn"><i class="fas fa-cogs me-2"></i> Generate CV</button>
+                        <button type="button" class="btn btn-light border" id="resetBtn"><i class="fas fa-trash-alt me-2 text-danger"></i> Reset Form</button>
+                    </div>
+                </form>
+            </div>
+            <!-- Right Side: Preview -->
+            <div class="col-lg-7 col-md-6 preview-container py-4 px-lg-5 px-3 custom-scrollbar">
+                <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+                    <h4 class="m-0 fw-bold text-dark"><i class="fas fa-eye text-primary me-2"></i> Live Preview</h4>
+                    <div class="d-flex gap-3 align-items-center">
+                        <label class="fw-semibold text-muted mb-0 d-none d-xl-block">Template:</label>
+                        <select id="templateSelect" class="form-select w-auto fw-medium shadow-sm">
+                            <option value="template-1">Modern Left Sidebar</option>
+                            <option value="template-2">Classic Professional</option>
+                            <option value="template-3">Minimal Clean</option>
+                            <option value="template-4">Creative Colorful</option>
+                        </select>
+                        <button class="btn btn-success shadow-sm px-4 fw-bold" id="downloadBtn"><i class="fas fa-download me-2"></i> PDF</button>
+                    </div>
+                </div>
+                
+                <div class="cv-wrapper d-flex justify-content-center">
+                    <!-- The CV Document -->
+                    <div id="cv-document" class="cv-document template-1">
+                        <!-- Initial placeholder state -->
+                        <div class="empty-state text-center p-5 text-muted h-100 d-flex flex-column justify-content-center align-items-center">
+                            <i class="fas fa-file-invoice fa-5x mb-4 text-light-gray opacity-50"></i>
+                            <h3 class="fw-light">Your CV Preview</h3>
+                            <p class="text-secondary">Fill the form and click "Generate CV" to see your customized preview here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- HTML2PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
